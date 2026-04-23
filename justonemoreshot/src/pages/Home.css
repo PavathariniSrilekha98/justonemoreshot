@@ -1,0 +1,281 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;1,400&family=Montserrat:wght@300;500&display=swap');
+
+:root {
+  --bg: #050505;
+  --text: #ffffff;
+  --accent: #888;
+}
+
+.home-wrapper {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Montserrat', sans-serif;
+}
+
+/* HERO (UNCHANGED) */
+.hero-v2 {
+  height: 100vh;
+  width: 100%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-video-container {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+}
+
+.hero-media {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  filter: brightness(0.6);
+}
+
+.hero-overlay-v2 {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(5,5,5,1) 0%, rgba(5,5,5,0) 50%);
+}
+
+.hero-content-v2 {
+  position: relative;
+  z-index: 10;
+  text-align: center;
+}
+
+.hero-pretitle {
+  text-transform: uppercase;
+  letter-spacing: 8px;
+  font-size: 0.7rem;
+  margin-bottom: 20px;
+  color: var(--accent);
+}
+
+.hero-main-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(3rem, 10vw, 6rem);
+  font-style: italic;
+  margin-bottom: 40px;
+}
+
+.hero-cta-group {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+}
+
+.btn-primary {
+  background: white;
+  color: black;
+  padding: 15px 35px;
+  text-decoration: none;
+}
+
+.btn-secondary {
+  border: 1px solid white;
+  color: white;
+  padding: 15px 35px;
+  text-decoration: none;
+}
+
+/* 🔥 SELECTED STORIES FIX */
+.curated-section {
+  padding: 100px 5%;
+}
+
+.section-intro {
+  margin-bottom: 60px;
+}
+
+.section-intro h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.5rem;
+}
+
+/* ✅ 3 + 3 GRID */
+.editorial-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+/* ✅ CLEAN BOX SIZE */
+.grid-box {
+  height: 320px;
+  overflow: hidden;
+  position: relative;
+  background: #111;
+}
+
+/* ✅ IMAGE FULL COVERAGE */
+.inner-box {
+  width: 100%;
+  height: 100%;
+}
+
+.inner-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+
+  /* 🔥 MAIN FIX */
+  object-position: center;
+
+  transition: transform 1.2s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.grid-box:hover img {
+  transform: scale(1.1);
+}
+
+/* HOVER */
+.box-hover {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: 0.4s;
+}
+
+.grid-box:hover .box-hover {
+  opacity: 1;
+}
+
+.box-category {
+  font-size: 0.6rem;
+  letter-spacing: 2px;
+  color: #ddd;
+}
+
+.box-hover h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  margin-top: 10px;
+}
+
+/* FOOTER ENHANCEMENTS */
+.home-footer-minimal {
+  padding: 180px 20px; /* Slightly more breathing room */
+  text-align: center;
+  border-top: 1px solid #1a1a1a;
+  background: linear-gradient(to bottom, #050505, #0a0a0a); /* Very subtle depth */
+}
+
+.footer-pretitle {
+  text-transform: uppercase;
+  letter-spacing: 5px;
+  font-size: 0.65rem;
+  color: var(--accent);
+  margin-bottom: 15px;
+}
+
+.footer-content h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 5vw, 3.5rem); /* Makes it look bigger and bolder */
+  font-style: italic;
+  margin-bottom: 25px;
+  letter-spacing: -1px;
+}
+
+.footer-tagline {
+  font-size: 0.9rem;
+  font-weight: 300;
+  color: #666;
+  margin-bottom: 40px;
+  max-width: 400px;
+  margin-left: auto;
+  margin-right: auto;
+  line-height: 1.6;
+}
+
+.contact-link {
+  color: white;
+  text-decoration: none;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+  padding-bottom: 8px;
+  transition: 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.contact-link:hover {
+  border-bottom: 1px solid white;
+  letter-spacing: 5px; /* Subtle expansion on hover */
+  color: #ccc;
+}
+
+/* Optional: Smooth entry animation for the footer */
+.animate-in {
+  animation: fadeInUp 1.2s ease out forwards;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  /* 🔥 FOOTER BACKGROUND FIX */
+.home-footer-minimal {
+  padding: 180px 20px;
+  text-align: center;
+  position: relative; /* Required for the background positioning */
+  overflow: hidden;
+  background: #050505;
+  border-top: 1px solid #1a1a1a;
+}
+
+.footer-bg-overlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  height: 100%;
+  /* This creates a soft, dark radial glow so it doesn't look empty */
+  background: radial-gradient(
+    circle at center, 
+    rgba(40, 40, 40, 0.15) 0%, 
+    rgba(5, 5, 5, 1) 70%
+  );
+  z-index: 1;
+}
+
+.footer-content {
+  position: relative;
+  z-index: 2; /* Sits above the background glow */
+}
+
+.footer-content h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.8rem; /* Slightly larger for impact */
+  font-style: italic;
+  margin-bottom: 30px;
+  letter-spacing: -0.5px;
+}
+
+.contact-link {
+  color: white;
+  text-decoration: none;
+  font-size: 0.9rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  border-bottom: 1px solid white;
+  padding-bottom: 5px;
+  transition: opacity 0.3s ease;
+}
+
+.contact-link:hover {
+  opacity: 0.6;
+}
+}
